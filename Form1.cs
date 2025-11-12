@@ -18,6 +18,9 @@ namespace MunicipalReporterApp
             button2.Click += Button2_Click; // Report Issues
             button3.Click += Button3_Click; // Events
             button5.Click += Button5_Click; // View Issues
+
+            // ADD THIS LINE - Hook up button4 for Service Request Status
+            button4.Click += button4_Click; // Service Request Status
         }
 
         private void Button1_Click(object sender, EventArgs e)
@@ -41,7 +44,6 @@ namespace MunicipalReporterApp
             eventsForm.FormClosed += (s, args) => this.Show();
         }
 
-       
         private void Button5_Click(object sender, EventArgs e)
         {
             var viewForm = new ViewIssues(_repo, this);
@@ -49,6 +51,17 @@ namespace MunicipalReporterApp
             this.Hide();
             viewForm.FormClosed += (s, args) => this.Show();
         }
+
+        // ADD THIS NEW METHOD - Service Request Status button handler
+        private void button4_Click(object sender, EventArgs e)
+        {
+            // Create and show the Service Request Status form
+            var serviceStatusForm = new ServiceRequestStatusForm();
+            serviceStatusForm.Show();
+            this.Hide(); // Hide main form
+            serviceStatusForm.FormClosed += (s, args) => this.Show(); // Show main form when child closes
+        }
+
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
